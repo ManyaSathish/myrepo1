@@ -1,0 +1,34 @@
+{
+  "name" : "testing",
+  "jobMode" : "SCRIPT",
+  "description" : "",
+  "role" : "arn:aws:iam::601068118038:role/service-role/AWSGluePowerUserRole",
+  "executionProperty" : {
+    "maxConcurrentRuns" : 1
+  },
+  "command" : {
+    "name" : "pythonshell",
+    "scriptLocation" : "s3://aws-glue-assets-601068118038-ap-southeast-2/scripts/testing.py",
+    "pythonVersion" : "3.9"
+  },
+  "defaultArguments" : {
+    "--enable-job-insights" : "false",
+    "--job-language" : "python",
+    "--TempDir" : "s3://aws-glue-assets-601068118038-ap-southeast-2/temporary/",
+    "--enable-observability-metrics" : "false",
+    "--enable-glue-datacatalog" : "",
+    "library-set" : "analytics"
+  },
+  "maxRetries" : 0,
+  "allocatedCapacity" : 0,
+  "timeout" : 2880,
+  "maxCapacity" : 0.0625,
+  "glueVersion" : "3.0",
+  "executionClass" : "STANDARD",
+  "sourceControlDetails" : {
+    "provider" : "GITHUB",
+    "repository" : "myrepo1",
+    "branch" : "main",
+    "folder" : "testing_ex"
+  }
+}
